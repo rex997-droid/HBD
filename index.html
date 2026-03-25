@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎉 Happy Birthday Srijita! 🎂</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Comic+Neue:wght@700&amp;family=Dancing+Script:wght@700&amp;display=swap');
+
+        :root {
+            --balloon-color-1: #ff9ff3;
+            --balloon-color-2: #f368e0;
+            --balloon-color-3: #ff9f43;
+            --balloon-color-4: #54a0ff;
+            --balloon-color-5: #5f27cd;
+        }
+
+        body {
+            background: linear-gradient(135deg, #ffe4f3 0%, #e0f2fe 100%);
+            overflow-x: hidden;
+        }
+
+        .birthday-title {
+            font-family: 'Dancing Script', cursive;
+            text-shadow: 0 0 20px #ff69b4,
+                         0 0 40px #ff1493;
+        }
+
+        .cake {
+            filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.2));
+            transition: transform 0.4s ease;
+        }
+        
+        .cake:hover {
+            transform: scale(1.05) rotate(2deg);
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-25px) rotate(8deg); }
+            100% { transform: translateY(0) rotate(0deg); }
+        }
+
+        .balloon {
+            font-size: 4rem;
+            animation: float 4s ease-in-out infinite;
+            filter: drop-shadow(0 10px 15px rgba(0, 0, 0, 0.15));
+        }
+
+        .confetti {
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            border-radius: 2px;
+            pointer-events: none;
+            z-index: 50;
+        }
+
+        .letter-card {
+            background: #fffaf0;
+            border: 8px solid #ff69b4;
+            box-shadow: 0 25px 50px -12px rgb(249 168 212);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col items-center justify-center relative pt-8 pb-12 font-sans">
+    
+    <!-- Floating Balloons -->
+    <div class="absolute top-0 left-0 w-full h-full pointer-events-none overflow-hidden">
+        <!-- Left side balloons -->
+        <div class="balloon absolute left-[8%] top-[15%]" style="color: #ff9ff3; animation-delay: 0s;">🎈</div>
+        <div class="balloon absolute left-[15%] top-[35%]" style="color: #f368e0; animation-delay: 1.2s;">🎈</div>
+        <div class="balloon absolute left-[5%] top-[55%]" style="color: #54a0ff; animation-delay: 0.7s;">🎈</div>
+        
+        <!-- Right side balloons -->
+        <div class="balloon absolute right-[8%] top-[20%]" style="color: #ff9f43; animation-delay: 2.3s;">🎈</div>
+        <div class="balloon absolute right-[18%] top-[45%]" style="color: #5f27cd; animation-delay: 0.4s;">🎈</div>
+        <div class="balloon absolute right-[10%] top-[65%]" style="color: #ff69b4; animation-delay: 1.8s;">🎈</div>
+        
+        <!-- Extra cute hearts & stars -->
+        <div class="absolute left-[22%] top-[12%] text-3xl animate-[float_5s_ease-in-out_infinite] opacity-70">❤️</div>
+        <div class="absolute right-[25%] top-[28%] text-3xl animate-[float_3.5s_ease-in-out_infinite] opacity-70">✨</div>
+        <div class="absolute left-[28%] top-[68%] text-4xl animate-[float_6s_ease-in-out_infinite] opacity-70">🌸</div>
+    </div>
+
+    <div class="max-w-2xl mx-auto text-center px-6 relative z-10">
+        
+        <!-- Header Wish -->
+        <div class="flex justify-center mb-6">
+            <div class="inline-flex items-center gap-3 bg-white/80 backdrop-blur-md px-8 py-3 rounded-3xl shadow-xl border-4 border-pink-300">
+                <span class="text-4xl">🎉</span>
+                <h1 class="birthday-title text-6xl md:text-7xl text-pink-500 tracking-widest">Happy Birthday!</h1>
+                <span class="text-4xl">🎂</span>
+            </div>
+        </div>
+
+        <!-- Personalized Name -->
+        <p class="text-5xl font-bold text-pink-600 mb-8 birthday-title">Srijita</p>
+
+        <!-- Cute Cake -->
+        <div class="relative mx-auto w-64 mb-12 cursor-pointer" onclick="blowCandles()">
+            <div class="cake text-[180px] leading-none">🎂</div>
+            <!-- Candle flames (will disappear on click) -->
+            <div id="candles" class="absolute top-12 left-1/2 -translate-x-1/2 flex gap-6 text-4xl">
+                <span class="flame">🕯️</span>
+                <span class="flame">🕯️</span>
+                <span class="flame">🕯️</span>
+            </div>
+            <div onclick="event.stopImmediatePropagation()" class="absolute -bottom-6 left-1/2 -translate-x-1/2 bg-white text-pink-500 text-xs font-bold px-6 py-2 rounded-full shadow-inner border-2 border-pink-400">
+                Click the cake to blow candles &amp; get confetti!
+            </div>
+        </div>
+
+        <!-- Confetti Canvas -->
+        <canvas id="confetti-canvas" class="absolute top-0 left-0 w-full h-full pointer-events-none z-30"></canvas>
+
+        <!-- The Letter -->
+        <div class="letter-card mx-auto max-w-lg p-10 rounded-3xl text-left relative">
+            <!-- Decorative ribbon -->
+            <div class="absolute -top-4 left-1/2 -translate-x-1/2 bg-pink-400 text-white text-xs font-bold px-6 py-1 rounded-full shadow-md">
+                A special letter just for you 💌
+            </div>
+            
+            <div class="mt-8">
+                <p class="text-pink-700 text-2xl font-medium leading-relaxed">
+                    Dear Srijita,
+                </p>
+                
+                <div class="my-8 space-y-5 text-lg text-gray-700 leading-relaxed font-light">
+                    <p>Today the whole world is celebrating YOU!</p>
+                    <p>I hope your day is filled with cake, laughter, hugs, and every single thing that makes your heart happy. You deserve all the joy in the universe because you light up every room you walk into.</p>
+                    <p>Here's to another amazing year of dreams coming true, adventures, and making beautiful memories together. Thank you for being you — the kindest, funniest, and most wonderful person I know.</p>
+                </div>
+                
+                <p class="text-right text-2xl text-pink-500 font-medium">
+                    With tons of love &amp; endless wishes,<br>
+                    Koustav 💕
+                </p>
+            </div>
+            
+            <!-- Bottom hearts -->
+            <div class="flex justify-center gap-4 mt-10 text-3xl">
+                ❤️ ❤️ ❤️
+            </div>
+        </div>
+
+        <!-- Extra wishes -->
+        <div class="mt-12 flex flex-wrap justify-center gap-6 text-2xl">
+            <span class="bg-white/70 px-5 py-2 rounded-2xl shadow">🎉 Make a wish!</span>
+            <span class="bg-white/70 px-5 py-2 rounded-2xl shadow">🎈 May all your dreams come true</span>
+            <span class="bg-white/70 px-5 py-2 rounded-2xl shadow">🍰 Eat extra cake today</span>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="mt-16 text-pink-400 text-sm flex items-center gap-2">
+        <span>Made with love &amp; lots of sprinkles ✨</span>
+    </div>
+
+    <script>
+        // Confetti function
+        let canvas = null;
+        let ctx = null;
+        let particles = [];
+
+        function createConfetti() {
+            canvas = document.getElementById('confetti-canvas');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            ctx = canvas.getContext('2d');
+
+            particles = [];
+            const colors = ['#ff9ff3', '#f368e0', '#ff9f43', '#54a0ff', '#5f27cd', '#ff4757', '#2ed573'];
+
+            for (let i = 0; i < 250; i++) {
+                particles.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height - canvas.height,
+                    r: Math.random() * 8 + 5,
+                    d: Math.random() * 5 + 3,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    tilt: Math.random() * 15 - 7,
+                    tiltAngle: 0,
+                    tiltAngleIncrement: Math.random() * 0.1 + 0.05
+                });
+            }
+
+            animateConfetti();
+        }
+
+        function animateConfetti() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            for (let i = 0; i < particles.length; i++) {
+                let p = particles[i];
+                ctx.beginPath();
+                ctx.lineWidth = p.r / 2;
+                ctx.strokeStyle = p.color;
+                ctx.moveTo(p.x, p.y);
+                ctx.lineTo(p.x + p.tilt, p.y + p.tilt + 10);
+                ctx.stroke();
+
+                p.y += p.d;
+                p.tiltAngle += p.tiltAngleIncrement;
+                p.tilt = Math.sin(p.tiltAngle) * 12;
+
+                if (p.y > canvas.height) {
+                    p.y = -20;
+                    p.x = Math.random() * canvas.width;
+                }
+            }
+
+            requestAnimationFrame(animateConfetti);
+        }
+
+        // Auto launch confetti on load
+        function autoConfetti() {
+            setTimeout(() => {
+                createConfetti();
+            }, 800);
+        }
+
+        // Blow candles & massive confetti
+        function blowCandles() {
+            const candles = document.getElementById('candles');
+            candles.style.transition = 'all 0.6s ease';
+            candles.style.opacity = '0';
+            candles.style.transform = 'translateY(-30px)';
+
+            // Big confetti burst
+            createConfetti();
+
+            // Reset candles after 4 seconds
+            setTimeout(() => {
+                candles.style.transition = 'none';
+                candles.style.opacity = '1';
+                candles.style.transform = 'translateY(0)';
+            }, 4000);
+        }
+
+        // Keyboard fun: Press "C" for confetti
+        document.addEventListener('keydown', function(e) {
+            if (e.key.toLowerCase() === 'c') {
+                createConfetti();
+            }
+        });
+
+        // Initialize everything
+        window.onload = function() {
+            autoConfetti();
+            
+            // Make canvas responsive
+            window.addEventListener('resize', () => {
+                if (canvas) {
+                    canvas.width = window.innerWidth;
+                    canvas.height = window.innerHeight;
+                }
+            });
+        };
+    </script>
+</body>
+</html>
